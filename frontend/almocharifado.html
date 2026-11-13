@@ -1,1 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Almoxarifado</title>
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-brand">
+            <div class="logo-icon">📦</div>
+            <div>
+                <h1>Hospital Pro - Almoxarifado</h1>
+                <span>Gestão de Entrada e Controle de Estoque</span>
+            </div>
+        </div>
+        <div class="nav-user">
+            <span class="user-pill" id="nomeUsuario">Almoxarifado</span>
+            <a href="index.html" class="btn-nav">Sair</a>
+        </div>
+    </header>
 
+    <div class="container">
+
+        <!-- ALERTA -->
+         <div class="alerta-estoque" id="alertaEstoque" style="display: none;">
+            <strong>Atenção:</strong> <span id="alertaTexto"></span>
+         </div>
+
+         <!-- STATS -->
+          <div class="stats-bar">
+            <div class="stat-card">
+                <div class="stat-icon purple">📦</div>
+                <div>
+                    <div class="stat-value" id="statItens">-</div>
+                    <div class="stat-label">Tipos Cadastrados</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green"></div>
+                <div>
+                <div class="stat-value" id="statOk">-</div>
+                <div class="stat-label">Estoque Normal</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange"></div>
+                <div>
+                <div class="stat-value" id="statBaixo">-</div>
+                <div class="stat-label">Estoque Baixo (Menor ou igual que 10)</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon red"> </div>
+                <div>
+                    <div class="stat-value" id="statZerado">-</div>
+                    <div class="stat-label">Zerados / Esgotados</div>
+                </div>
+            </div>
+
+            <!-- Main grid -->
+             <div class="main-grid">
+
+                <!-- Coluna esquerda: Formulário entrada -->
+                 <div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Entrada de Medicamentos</h2>
+                        </div>
+                        <div class="card-body">
+
+                            <!-- Tabs: Novo ou repor -->
+                             <div class="entrada-tabs">
+                                <button class="tab-btn active" id="tabNovo" onclick="setTab('novo')">Novo Medicamento</button>
+                                <button class="tab-btn" id="tabRepor" onclick="setTab('repor')">Repor Existente</button>
+                             </div>
+
+                             <div id="painelNovo">
+                                <div class="form-group">
+                                    <label for="emNome">Nome do Medicamento</label>
+                                    <input type="text" id="emNome" class="form-control" placeholder="Ex: Paracetamol 750mg" autocomplete="off">
+                                </div>
+                                <div class="form-group">
+                                    <label for="emOtd">quantidade <small>(unidades a adicionar)</small></label>
+                                    <input type="number" id="emQtd" class="form-control" value="10" min="1">
+                                </div>
+                                <div class="form-group">
+                                    <label for="emUnidade">tipo de Unidade</label>
+                                    <select id="emUnidade" class="form-control">
+                                        <option value="comprimidos">Comprimidos</option>
+                                        <option value="cápsulas">Cápsulas</option>
+                                        <option value="frascos">Ampolas</option>
+                                        <option value="sachês">Sachês</option>
+                                        <option value="unidades">Unidades</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="emCategoria">Categoria Farmacológica</label>
+                                    <select id="emCategoria" class="form-control">
+                                        <option value="Analgésico/Antipirético">Analgésico/Antipirético</option>
+                                        <option value="Anti-inflamatório">Anti-inflamatório</option>
+                                        <option value="Antialérgico">antialérgico</option>
+                                        <option value="Protetor Gástrico">Protetor Gástrico</option>
+                                        <option value="Antiespasmódico">Antiespasmódico</option>
+                                        <option value="Antiemético">Antiemético</option>
+                                        <option value="Solução">Solução</option>
+                                        <option value="Vitamina/Suplemento">Vitamina/Suplemento</option>
+                                        <option value="geral">Geral</option>
+                                    </select>
+                                </div>
+                                <button class="btn-full btn-purple" onclick="darEntrada()">Registrar Entrada no Estoque</button>
+                             </div>
+
+                             <!-- PAINEL: Repor Existente -->
+                              <div id="painelRepor" style="display: none;">
+                                <div class="form-group">
+                                    <label for="selReporMed">Selecionar Medicamento</label>
+                                    <select id="selReporMed" class="form-control">
+                                        <option value="">-- Selecione --</option>
+                                    </select>
+                                </div>
+                                <div class="form-group"></div>
+                              </div>
+                        </div>
+                    </div>
+                 </div>
+             </div>
+          </div>
+</body>
+</html>
